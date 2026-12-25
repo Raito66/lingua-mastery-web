@@ -5,6 +5,7 @@ import { getBooks } from '../api/books'
 import type { Word } from '../api/words'
 import type { WordBook } from '../api/books'
 import { langMap, speak } from '../utils/tts'
+import Example from '../components/Example'
 
 type Phase = 'loading' | 'question' | 'answer' | 'result'
 
@@ -65,8 +66,8 @@ export default function StudyPage() {
 
   if (phase === 'loading') {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <p className="text-gray-400">載入中...</p>
+      <div className="min-h-screen bg-page flex items-center justify-center">
+        <p className="text-ink-mute">載入中...</p>
       </div>
     )
   }
@@ -74,35 +75,35 @@ export default function StudyPage() {
   if (phase === 'result') {
     const accuracy = total > 0 ? Math.round((correct / total) * 100) : 0
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <div className="bg-white rounded-2xl shadow-md p-8 w-full max-w-sm mx-4 text-center">
+      <div className="min-h-screen bg-page flex items-center justify-center">
+        <div className="bg-card rounded-2xl shadow-md p-8 w-full max-w-sm mx-4 text-center">
           <p className="text-4xl mb-4">
             {accuracy >= 80 ? '🎉' : accuracy >= 50 ? '💪' : '📖'}
           </p>
-          <h2 className="text-xl font-bold text-gray-800 mb-6">本次測驗結果</h2>
+          <h2 className="text-xl font-bold text-ink mb-6">本次測驗結果</h2>
 
           <div className="grid grid-cols-3 gap-4 mb-6">
-            <div className="bg-gray-50 rounded-xl p-3">
-              <p className="text-2xl font-bold text-gray-800">{total}</p>
-              <p className="text-xs text-gray-400 mt-1">總題數</p>
+            <div className="bg-raised rounded-xl p-3">
+              <p className="text-2xl font-bold text-ink">{total}</p>
+              <p className="text-xs text-ink-mute mt-1">總題數</p>
             </div>
-            <div className="bg-green-50 rounded-xl p-3">
-              <p className="text-2xl font-bold text-green-600">{correct}</p>
-              <p className="text-xs text-gray-400 mt-1">答對</p>
+            <div className="bg-ok/10 rounded-xl p-3">
+              <p className="text-2xl font-bold text-ok">{correct}</p>
+              <p className="text-xs text-ink-mute mt-1">答對</p>
             </div>
-            <div className="bg-red-50 rounded-xl p-3">
-              <p className="text-2xl font-bold text-red-400">{wrong}</p>
-              <p className="text-xs text-gray-400 mt-1">答錯</p>
+            <div className="bg-bad/10 rounded-xl p-3">
+              <p className="text-2xl font-bold text-bad">{wrong}</p>
+              <p className="text-xs text-ink-mute mt-1">答錯</p>
             </div>
           </div>
 
-          <p className="text-3xl font-bold text-blue-600 mb-1">{accuracy}%</p>
-          <p className="text-sm text-gray-400 mb-6">正確率</p>
+          <p className="text-3xl font-bold text-primary-light mb-1">{accuracy}%</p>
+          <p className="text-sm text-ink-mute mb-6">正確率</p>
 
           <div className="flex gap-2">
             <button
               onClick={() => navigate('/books')}
-              className="flex-1 border border-gray-300 text-gray-600 text-sm font-medium py-2 rounded-lg hover:bg-gray-50 transition"
+              className="flex-1 border border-line text-ink-soft text-sm font-medium py-2 rounded-lg hover:bg-raised transition"
             >
               回單字本
             </button>
@@ -117,7 +118,7 @@ export default function StudyPage() {
                   setPhase('question')
                 })
               }}
-              className="flex-1 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium py-2 rounded-lg transition"
+              className="flex-1 bg-primary hover:bg-primary-hover text-white text-sm font-medium py-2 rounded-lg transition"
             >
               再來一次
             </button>
@@ -130,33 +131,33 @@ export default function StudyPage() {
   if (!currentWord) return null
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <header className="bg-white border-b px-6 py-4 flex justify-between items-center">
-        <button onClick={() => navigate('/books')} className="text-gray-400 hover:text-gray-600 text-sm">
+    <div className="min-h-screen bg-page">
+      <header className="bg-card border-b px-6 py-4 flex justify-between items-center">
+        <button onClick={() => navigate('/books')} className="text-ink-mute hover:text-ink text-sm">
           ← 離開
         </button>
-        <p className="text-sm text-gray-500">{book?.name}</p>
-        <p className="text-sm text-gray-400">{index + 1} / {total}</p>
+        <p className="text-sm text-ink-mute">{book?.name}</p>
+        <p className="text-sm text-ink-mute">{index + 1} / {total}</p>
       </header>
 
       {/* 進度條 */}
-      <div className="bg-gray-200 h-1">
+      <div className="bg-raised h-1">
         <div
-          className="bg-blue-500 h-1 transition-all"
+          className="bg-primary h-1 transition-all"
           style={{ width: `${((index + 1) / total) * 100}%` }}
         />
       </div>
 
       <main className="max-w-2xl mx-auto px-4 py-12 flex flex-col items-center">
         {/* 單字卡 */}
-        <div className="bg-white rounded-2xl shadow-md w-full p-8 md:p-12 text-center mb-6 min-h-52 md:min-h-80 flex flex-col items-center justify-center">
-          <p lang={langMap[currentWord.language]} className="text-3xl md:text-5xl font-bold text-gray-800 mb-2">{currentWord.word}</p>
+        <div className="bg-card rounded-2xl shadow-md w-full p-8 md:p-12 text-center mb-6 min-h-52 md:min-h-80 flex flex-col items-center justify-center">
+          <p lang={langMap[currentWord.language]} className="text-3xl md:text-5xl font-bold text-ink mb-2">{currentWord.word}</p>
           {currentWord.reading && (
-            <p className="text-lg text-gray-400 mb-2">{currentWord.reading}</p>
+            <p className="text-lg text-ink-mute mb-2">{currentWord.reading}</p>
           )}
           <button
             onClick={() => speak(currentWord.word, book?.language ?? 'ENGLISH')}
-            className="mt-1 text-gray-300 hover:text-blue-400 transition text-xl"
+            className="mt-1 text-ink-mute hover:text-ink transition text-xl"
             title="播放發音"
           >
             🔊
@@ -164,10 +165,8 @@ export default function StudyPage() {
 
           {phase === 'answer' && (
             <div className="mt-4 pt-4 border-t w-full">
-              <p className="text-xl text-gray-700 font-medium">{currentWord.translation}</p>
-              {currentWord.example && (
-                <p lang={langMap[currentWord.language]} className="text-sm text-gray-400 mt-2 italic">{currentWord.example}</p>
-              )}
+              <p className="text-xl text-ink-soft font-medium">{currentWord.translation}</p>
+              {currentWord.example && <Example text={currentWord.example} language={currentWord.language} />}
             </div>
           )}
         </div>
@@ -175,7 +174,7 @@ export default function StudyPage() {
         {phase === 'question' ? (
           <button
             onClick={handleReveal}
-            className="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 rounded-xl text-sm transition"
+            className="w-full bg-primary hover:bg-primary-hover text-white font-medium py-3 rounded-xl text-sm transition"
           >
             顯示答案
           </button>
@@ -183,13 +182,13 @@ export default function StudyPage() {
           <div className="flex gap-3 w-full">
             <button
               onClick={() => handleAnswer(false)}
-              className="flex-1 bg-red-50 hover:bg-red-100 text-red-500 font-medium py-3 rounded-xl text-sm transition border border-red-200"
+              className="flex-1 bg-bad/10 hover:bg-bad/20 text-bad font-medium py-3 rounded-xl text-sm transition border border-bad/30"
             >
               ✗ 不會
             </button>
             <button
               onClick={() => handleAnswer(true)}
-              className="flex-1 bg-green-50 hover:bg-green-100 text-green-600 font-medium py-3 rounded-xl text-sm transition border border-green-200"
+              className="flex-1 bg-ok/10 hover:bg-ok/20 text-ok font-medium py-3 rounded-xl text-sm transition border border-ok/30"
             >
               ✓ 會了
             </button>

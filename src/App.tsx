@@ -5,6 +5,7 @@ import VerifyEmailPage from './pages/VerifyEmailPage'
 import ForgotPasswordPage from './pages/ForgotPasswordPage'
 import ResetPasswordPage from './pages/ResetPasswordPage'
 import BooksPage from './pages/BooksPage'
+import LibraryPage from './pages/LibraryPage'
 import WordsPage from './pages/WordsPage'
 import StudyPage from './pages/StudyPage'
 import ReviewPage from './pages/ReviewPage'
@@ -28,6 +29,7 @@ export default function App() {
         <Route path="/forgot-password" element={<ForgotPasswordPage />} />
         <Route path="/reset-password" element={<ResetPasswordPage />} />
         <Route path="/books" element={<PrivateRoute><BooksPage /></PrivateRoute>} />
+        <Route path="/library" element={<PrivateRoute><LibraryPage /></PrivateRoute>} />
         <Route path="/books/:bookId/words" element={<PrivateRoute><WordsPage /></PrivateRoute>} />
         <Route path="/books/:bookId/study" element={<PrivateRoute><StudyPage /></PrivateRoute>} />
         <Route path="/books/:bookId/quiz" element={<PrivateRoute><QuizPage /></PrivateRoute>} />

@@ -29,7 +29,8 @@ LinguaMastery 前端網頁應用，使用 React + TypeScript 開發，提供使�
 - 忘記密碼 / 重設密碼
 - 註冊密碼強度驗證（至少 8 碼，須含英文字母與數字）
 - 單字書管理（含編輯名稱、語言）
-- 內建單字本一鍵加入（日文 N5、英文基礎）
+- 單字庫一鍵加入（日文 N5、N4、英文基礎、多益核心，附例句和中文翻譯）
+- 每日新單字目標（可自訂，達標後可繼續背）
 - 單字管理（CRUD）+ 熟練度 badge 顯示 + 進度條統計 + 搜尋與篩選
 - CSV 批次匯入單字（含語言對應範例檔下載、500 筆 / 5MB 上限提示）
 - 單字勾選批次刪除
@@ -38,7 +39,7 @@ LinguaMastery 前端網頁應用，使用 React + TypeScript 開發，提供使�
 - 間隔重複複習（SRS）
 - 單字養成（每個單字是一隻生物，複習就是餵食，圖鑑可看孵化與進化進度）
 - 學習統計（全局 + 每本書獨立練習次數與準確率）
-- 每日學習 Streak（🔥 連續天數 + 今日練習數）
+- 每日學習 Streak（🔥 連續天數 + 今天背了幾個單字）
 - 會員專區（顯示名稱編輯、更改密碼、關於頁）
 
 ### 本地啟動
@@ -125,7 +126,8 @@ Frontend web application for LinguaMastery, a gamified language learning platfor
 - Forgot password / password reset
 - Registration password strength validation (min 8 chars, letters + numbers)
 - Vocabulary book management (edit name & language)
-- One-click built-in word books (Japanese N5, basic English)
+- One-click word library (Japanese N5 and N4, basic English, TOEIC core words, with example sentences)
+- Daily new-word goal (adjustable; users can keep going after reaching it)
 - Word management (CRUD) + proficiency badges, progress bar, search and filters
 - CSV batch word import (language-specific sample file download, 500 row / 5MB limit info)
 - Checkbox-based batch word deletion
@@ -197,6 +199,14 @@ src/
 ---
 
 ## 更新日誌 / Changelog
+
+### v1.0.7 (2026-12-25)
+- 新增：單字庫頁面 — 日文 N5、N4、英文基礎、多益核心單字，可先預覽再加入，並標明來源與授權
+- 新增：例句的中文翻譯；編輯例句時可換行填寫翻譯
+- 新增：每日新單字目標，在會員專區調整，達標後可按「繼續背單字」
+- 新增：首頁與複習完成頁顯示今天背了幾個單字
+- 調整：全站改為深色配色，與 App 一致
+- 調整：語言改用國旗圖片，Windows 也能正常顯示
 
 ### v1.0.6 (2026-12-25)
 - 新增：新增單字本時可直接加入內建的日文 N5、英文基礎單字本
@@ -275,6 +285,14 @@ src/
 - 初始版本：登入、單字書管理、閃卡測驗、學習統計
 
 ---
+
+### v1.0.7 (2026-12-25)
+- Add: word library page — Japanese N5 and N4, basic English and TOEIC core words, with preview, sources and licences
+- Add: Chinese translations of example sentences; the example field accepts a second line for a translation
+- Add: daily new-word goal in the member area, and a button to keep going after reaching it
+- Add: the number of words practised today on the home and review pages
+- Changed: dark colour theme across the site, matching the App
+- Changed: language flags are now images, so they also show on Windows
 
 ### v1.0.6 (2026-12-25)
 - Add: the built-in Japanese N5 and basic English word books can be added from the new-book dialog

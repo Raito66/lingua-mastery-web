@@ -7,6 +7,7 @@ import { getBooks } from '../api/books'
 import type { WordBook } from '../api/books'
 import { getBookStats } from '../api/stats'
 import type { BookStatsResponse } from '../api/stats'
+import Example from '../components/Example'
 
 const JAPANESE_LEVELS = ['JLPT_N5', 'JLPT_N4', 'JLPT_N3', 'JLPT_N2', 'JLPT_N1']
 const ENGLISH_LEVELS = ['TOEIC_300', 'TOEIC_300_500', 'TOEIC_500_700', 'TOEIC_700_900', 'TOEIC_900PLUS']
@@ -193,33 +194,33 @@ export default function WordsPage() {
   })
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <header className="bg-white border-b px-6 py-4 flex justify-between items-center">
+    <div className="min-h-screen bg-page">
+      <header className="bg-card border-b px-6 py-4 flex flex-wrap gap-3 justify-between items-center whitespace-nowrap">
         <div className="flex items-center gap-3">
-          <button onClick={() => navigate('/books')} className="text-gray-400 hover:text-gray-600 text-sm">
+          <button onClick={() => navigate('/books')} className="text-ink-mute hover:text-ink text-sm">
             ← 返回
           </button>
-          <h1 className="text-xl font-bold text-gray-800">{book?.name ?? '...'}</h1>
+          <h1 className="text-xl font-bold text-ink whitespace-normal">{book?.name ?? '...'}</h1>
         </div>
-        <div className="flex gap-2 items-center">
+        <div className="flex flex-wrap gap-2 items-center">
           {selectedIds.size > 0 && (
             <button
               onClick={handleDeleteSelected}
               disabled={deleting}
-              className="bg-red-500 hover:bg-red-600 text-white text-sm font-medium px-4 py-2 rounded-lg transition disabled:opacity-50"
+              className="bg-danger hover:bg-danger-hover text-white text-sm font-medium px-4 py-2 rounded-lg transition disabled:opacity-50"
             >
               {deleting ? '刪除中...' : `刪除已選 (${selectedIds.size})`}
             </button>
           )}
           <button
             onClick={() => { setShowImportModal(true); setImportResult(null); setImportFile(null) }}
-            className="border border-gray-300 text-gray-600 text-sm font-medium px-4 py-2 rounded-lg hover:bg-gray-50 transition"
+            className="border border-line text-ink-soft text-sm font-medium px-4 py-2 rounded-lg hover:bg-raised transition"
           >
             匯入 CSV
           </button>
           <button
             onClick={openCreate}
-            className="bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium px-4 py-2 rounded-lg transition"
+            className="bg-primary hover:bg-primary-hover text-white text-sm font-medium px-4 py-2 rounded-lg transition"
           >
             + 新增單字
           </button>
@@ -228,9 +229,9 @@ export default function WordsPage() {
 
       <main className="max-w-4xl mx-auto px-4 py-8">
         {loading ? (
-          <p className="text-center text-gray-400 mt-20">載入中...</p>
+          <p className="text-center text-ink-mute mt-20">載入中...</p>
         ) : words.length === 0 ? (
-          <div className="text-center mt-20 text-gray-400">
+          <div className="text-center mt-20 text-ink-mute">
             <p className="text-4xl mb-3">✏️</p>
             <p>還沒有單字，新增第一個吧！</p>
           </div>
@@ -242,41 +243,41 @@ export default function WordsPage() {
               words.forEach((w) => counts[Math.min(w.proficiencyLevel, 3)]++)
               const total = words.length
               return (
-                <div className="bg-white rounded-xl border p-4 mb-2">
+                <div className="bg-card rounded-xl border p-4 mb-2">
                   <div className="flex h-2 rounded-full overflow-hidden mb-3">
-                    {counts[3] > 0 && <div className="bg-purple-400 transition-all" style={{ width: `${(counts[3] / total) * 100}%` }} />}
-                    {counts[2] > 0 && <div className="bg-green-400 transition-all" style={{ width: `${(counts[2] / total) * 100}%` }} />}
-                    {counts[1] > 0 && <div className="bg-yellow-400 transition-all" style={{ width: `${(counts[1] / total) * 100}%` }} />}
-                    {counts[0] > 0 && <div className="bg-gray-200 transition-all" style={{ width: `${(counts[0] / total) * 100}%` }} />}
+                    {counts[3] > 0 && <div className="bg-legend transition-all" style={{ width: `${(counts[3] / total) * 100}%` }} />}
+                    {counts[2] > 0 && <div className="bg-ok transition-all" style={{ width: `${(counts[2] / total) * 100}%` }} />}
+                    {counts[1] > 0 && <div className="bg-gold transition-all" style={{ width: `${(counts[1] / total) * 100}%` }} />}
+                    {counts[0] > 0 && <div className="bg-raised transition-all" style={{ width: `${(counts[0] / total) * 100}%` }} />}
                   </div>
                   <div className="grid grid-cols-4 text-center">
                     <div>
-                      <p className="text-lg font-bold text-purple-500">{counts[3]}</p>
-                      <p className="text-xs text-gray-400 mt-0.5">已精通</p>
+                      <p className="text-lg font-bold text-legend">{counts[3]}</p>
+                      <p className="text-xs text-ink-mute mt-0.5">已精通</p>
                     </div>
                     <div>
-                      <p className="text-lg font-bold text-green-500">{counts[2]}</p>
-                      <p className="text-xs text-gray-400 mt-0.5">已熟悉</p>
+                      <p className="text-lg font-bold text-ok">{counts[2]}</p>
+                      <p className="text-xs text-ink-mute mt-0.5">已熟悉</p>
                     </div>
                     <div>
-                      <p className="text-lg font-bold text-yellow-500">{counts[1]}</p>
-                      <p className="text-xs text-gray-400 mt-0.5">學習中</p>
+                      <p className="text-lg font-bold text-gold">{counts[1]}</p>
+                      <p className="text-xs text-ink-mute mt-0.5">學習中</p>
                     </div>
                     <div>
-                      <p className="text-lg font-bold text-gray-400">{counts[0]}</p>
-                      <p className="text-xs text-gray-400 mt-0.5">未學習</p>
+                      <p className="text-lg font-bold text-ink-mute">{counts[0]}</p>
+                      <p className="text-xs text-ink-mute mt-0.5">未學習</p>
                     </div>
                   </div>
                   {bookStats && bookStats.totalStudied > 0 && (
                     <>
-                      <div className="border-t border-gray-100 mt-3 pt-3 grid grid-cols-2 text-center">
+                      <div className="border-t border-line mt-3 pt-3 grid grid-cols-2 text-center">
                         <div>
-                          <p className="text-lg font-bold text-blue-500">{bookStats.totalStudied}</p>
-                          <p className="text-xs text-gray-400 mt-0.5">練習次數</p>
+                          <p className="text-lg font-bold text-primary-light">{bookStats.totalStudied}</p>
+                          <p className="text-xs text-ink-mute mt-0.5">練習次數</p>
                         </div>
                         <div>
-                          <p className="text-lg font-bold text-blue-500">{bookStats.accuracy}%</p>
-                          <p className="text-xs text-gray-400 mt-0.5">答題準確率</p>
+                          <p className="text-lg font-bold text-primary-light">{bookStats.accuracy}%</p>
+                          <p className="text-xs text-ink-mute mt-0.5">答題準確率</p>
                         </div>
                       </div>
                     </>
@@ -290,16 +291,16 @@ export default function WordsPage() {
               value={searchText}
               onChange={(e) => setSearchText(e.target.value)}
               placeholder="搜尋單字、翻譯或讀音..."
-              className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-400 bg-white"
+              className="w-full border border-line rounded-xl px-4 py-2.5 text-sm text-ink-soft focus:outline-none focus:ring-2 focus:ring-primary bg-card"
             />
             {/* 熟練度篩選 */}
             <div className="flex gap-2 flex-wrap">
               {([
-                [null,  '全部',   'bg-gray-100 text-gray-600'],
-                [0,     '未學習', 'bg-gray-200 text-gray-500'],
-                [1,     '學習中', 'bg-yellow-100 text-yellow-700'],
-                [2,     '已熟悉', 'bg-green-100 text-green-700'],
-                [3,     '已精通', 'bg-purple-100 text-purple-700'],
+                [null,  '全部',   'bg-raised text-ink-soft'],
+                [0,     '未學習', 'bg-raised text-ink-mute'],
+                [1,     '學習中', 'bg-gold/20 text-gold'],
+                [2,     '已熟悉', 'bg-ok/20 text-ok'],
+                [3,     '已精通', 'bg-legend/20 text-legend'],
               ] as const).map(([level, label, cls]) => (
                 <button
                   key={String(level)}
@@ -316,7 +317,7 @@ export default function WordsPage() {
               {(searchText || filterLevel !== null) && (
                 <button
                   onClick={() => { setSearchText(''); setFilterLevel(null) }}
-                  className="text-xs text-gray-400 hover:text-gray-600 px-2"
+                  className="text-xs text-ink-mute hover:text-ink px-2"
                 >
                   清除篩選
                 </button>
@@ -324,7 +325,7 @@ export default function WordsPage() {
             </div>
             {/* 篩選結果提示 */}
             {(searchText || filterLevel !== null) && (
-              <p className="text-xs text-gray-400 px-1">
+              <p className="text-xs text-ink-mute px-1">
                 顯示 {filteredWords.length} / {words.length} 個單字
               </p>
             )}
@@ -334,59 +335,57 @@ export default function WordsPage() {
                   type="checkbox"
                   checked={selectedIds.size === filteredWords.length}
                   onChange={toggleSelectAll}
-                  className="w-4 h-4 accent-blue-600 cursor-pointer"
+                  className="w-4 h-4 accent-primary cursor-pointer"
                 />
-                <span className="text-sm text-gray-400">
+                <span className="text-sm text-ink-mute">
                   {selectedIds.size > 0 ? `已選 ${selectedIds.size} / ${filteredWords.length}` : '全選'}
                 </span>
               </div>
             )}
             {filteredWords.length === 0 ? (
-              <div className="text-center py-12 text-gray-400">
+              <div className="text-center py-12 text-ink-mute">
                 <p className="text-3xl mb-2">🔍</p>
                 <p className="text-sm">找不到符合的單字</p>
               </div>
             ) : filteredWords.map((w) => (
               <div
                 key={w.id}
-                className={`bg-white rounded-xl border px-5 py-4 hover:shadow-sm transition ${selectedIds.has(w.id) ? 'border-blue-300 bg-blue-50' : ''}`}
+                className={`bg-card rounded-xl border px-5 py-4 hover:shadow-sm transition ${selectedIds.has(w.id) ? 'border-primary bg-primary/20' : ''}`}
               >
                 <div className="flex justify-between items-start gap-3">
                   <input
                     type="checkbox"
                     checked={selectedIds.has(w.id)}
                     onChange={() => toggleSelect(w.id)}
-                    className="mt-1 w-4 h-4 accent-blue-600 cursor-pointer flex-shrink-0"
+                    className="mt-1 w-4 h-4 accent-primary cursor-pointer flex-shrink-0"
                   />
                   <div className="flex-1">
                     <div className="flex items-center gap-2">
-                      <span lang={langMap[w.language]} className="text-lg font-semibold text-gray-800">{w.word}</span>
+                      <span lang={langMap[w.language]} className="text-lg font-semibold text-ink">{w.word}</span>
                       {w.reading && (
-                        <span className="text-sm text-gray-400">{w.reading}</span>
+                        <span className="text-sm text-ink-mute">{w.reading}</span>
                       )}
                       <button
                         onClick={(e) => { e.stopPropagation(); speak(w.word, book?.language ?? 'ENGLISH') }}
-                        className="text-gray-300 hover:text-blue-400 transition text-base leading-none"
+                        className="text-ink-mute hover:text-ink transition text-base leading-none"
                         title="播放發音"
                       >
                         🔊
                       </button>
                     </div>
-                    <p className="text-gray-600 mt-0.5">{w.translation}</p>
-                    {w.example && (
-                      <p lang={langMap[w.language]} className="text-sm text-gray-400 mt-1 italic">{w.example}</p>
-                    )}
+                    <p className="text-ink-soft mt-0.5">{w.translation}</p>
+                    {w.example && <Example text={w.example} language={w.language} />}
                     <div className="flex items-center gap-2 mt-2">
                       {w.level && (
-                        <span className="text-xs bg-blue-50 text-blue-600 px-2 py-0.5 rounded-full">
+                        <span className="text-xs bg-primary/20 text-primary-light px-2 py-0.5 rounded-full">
                           {levelLabel(w.level)}
                         </span>
                       )}
                       <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${
-                        w.proficiencyLevel === 3 ? 'bg-purple-100 text-purple-700' :
-                        w.proficiencyLevel === 2 ? 'bg-green-100 text-green-700' :
-                        w.proficiencyLevel === 1 ? 'bg-yellow-100 text-yellow-700' :
-                        'bg-gray-100 text-gray-400'
+                        w.proficiencyLevel === 3 ? 'bg-legend/20 text-legend' :
+                        w.proficiencyLevel === 2 ? 'bg-ok/20 text-ok' :
+                        w.proficiencyLevel === 1 ? 'bg-gold/20 text-gold' :
+                        'bg-raised text-ink-mute'
                       }`}>
                         {w.proficiencyLevel === 3 ? '已精通' :
                          w.proficiencyLevel === 2 ? '已熟悉' :
@@ -395,10 +394,10 @@ export default function WordsPage() {
                     </div>
                   </div>
                   <div className="flex gap-2 ml-2 flex-shrink-0">
-                    <button onClick={() => openEdit(w)} className="text-sm text-gray-500 hover:underline">
+                    <button onClick={() => openEdit(w)} className="text-sm text-ink-mute hover:underline">
                       編輯
                     </button>
-                    <button onClick={() => handleDelete(w)} className="text-sm text-red-400 hover:underline">
+                    <button onClick={() => handleDelete(w)} className="text-sm text-bad hover:underline">
                       刪除
                     </button>
                   </div>
@@ -410,14 +409,14 @@ export default function WordsPage() {
       </main>
 
       {showImportModal && (
-        <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
-          <div className="bg-white rounded-2xl shadow-xl p-6 w-full max-w-md mx-4">
-            <h3 className="text-lg font-semibold text-gray-800 mb-1">匯入 CSV</h3>
-            <p className="text-xs text-gray-400 mb-1">
-              格式：<code className="bg-gray-100 px-1 rounded">word,reading,translation,example,level</code>
+        <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50">
+          <div className="bg-card rounded-2xl shadow-xl p-6 w-full max-w-md mx-4">
+            <h3 className="text-lg font-semibold text-ink mb-1">匯入 CSV</h3>
+            <p className="text-xs text-ink-mute mb-1">
+              格式：<code className="bg-raised px-1 rounded">word,reading,translation,example,level</code>
               （第一列為表頭，reading / example / level 可留空）
             </p>
-            <p className="text-xs text-gray-400 mb-1">
+            <p className="text-xs text-ink-mute mb-1">
               {book?.language === 'JAPANESE'
                 ? 'level 可填：JLPT_N5 / JLPT_N4 / JLPT_N3 / JLPT_N2 / JLPT_N1'
                 : 'level 可填：TOEIC_300 / TOEIC_300_500 / TOEIC_500_700 / TOEIC_700_900 / TOEIC_900PLUS'}
@@ -425,28 +424,28 @@ export default function WordsPage() {
               <a
                 href={`${import.meta.env.VITE_API_URL}/sample-words-${book?.language === 'JAPANESE' ? 'japanese' : 'english'}.csv`}
                 download={`sample-words-${book?.language === 'JAPANESE' ? 'japanese' : 'english'}.csv`}
-                className="text-blue-500 underline hover:text-blue-700"
+                className="text-primary-light underline hover:text-ink"
               >
                 下載範例檔
               </a>
             </p>
-            <p className="text-xs text-gray-400 mb-4">
+            <p className="text-xs text-ink-mute mb-4">
               最多 500 筆 · 檔案上限 5MB · 支援 UTF-8 及 Shift-JIS（日文 Windows Excel）
             </p>
 
             <form onSubmit={handleImport} className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">選擇 CSV 檔案</label>
+                <label className="block text-sm font-medium text-ink-soft mb-1">選擇 CSV 檔案</label>
                 <input
                   type="file"
                   accept=".csv"
                   onChange={(e) => setImportFile(e.target.files?.[0] ?? null)}
-                  className="w-full text-sm text-gray-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-blue-50 file:text-blue-600 hover:file:bg-blue-100"
+                  className="w-full text-sm text-ink-soft file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-primary/20 file:text-primary-light hover:file:bg-primary/30"
                 />
               </div>
 
               {importResult && (
-                <div className={`rounded-lg p-3 text-sm ${importResult.failed === 0 ? 'bg-green-50 text-green-700' : 'bg-yellow-50 text-yellow-700'}`}>
+                <div className={`rounded-lg p-3 text-sm ${importResult.failed === 0 ? 'bg-ok/10 text-ok' : 'bg-gold/10 text-gold'}`}>
                   <p className="font-medium">
                     成功匯入 {importResult.success} 個，失敗 {importResult.failed} 個
                   </p>
@@ -462,14 +461,14 @@ export default function WordsPage() {
                 <button
                   type="button"
                   onClick={() => setShowImportModal(false)}
-                  className="flex-1 border border-gray-300 text-gray-600 text-sm font-medium py-2 rounded-lg hover:bg-gray-50 transition"
+                  className="flex-1 border border-line text-ink-soft text-sm font-medium py-2 rounded-lg hover:bg-raised transition"
                 >
                   關閉
                 </button>
                 <button
                   type="submit"
                   disabled={!importFile || importing}
-                  className="flex-1 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium py-2 rounded-lg transition disabled:opacity-50"
+                  className="flex-1 bg-primary hover:bg-primary-hover text-white text-sm font-medium py-2 rounded-lg transition disabled:opacity-50"
                 >
                   {importing ? '匯入中...' : '開始匯入'}
                 </button>
@@ -480,63 +479,64 @@ export default function WordsPage() {
       )}
 
       {showModal && (
-        <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
-          <div className="bg-white rounded-2xl shadow-xl p-6 w-full max-w-sm mx-4 max-h-[90vh] overflow-y-auto">
-            <h3 className="text-lg font-semibold text-gray-800 mb-4">
+        <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50">
+          <div className="bg-card rounded-2xl shadow-xl p-6 w-full max-w-sm mx-4 max-h-[90vh] overflow-y-auto">
+            <h3 className="text-lg font-semibold text-ink mb-4">
               {editWord ? '編輯單字' : '新增單字'}
             </h3>
             <form onSubmit={handleSave} className="space-y-3">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">單字</label>
+                <label className="block text-sm font-medium text-ink-soft mb-1">單字</label>
                 <input
                   type="text"
                   value={form.word}
                   onChange={(e) => setForm({ ...form, word: e.target.value })}
                   required
-                  className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full border border-line rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
                 />
               </div>
 
               {book?.language === 'JAPANESE' && (
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">假名</label>
+                  <label className="block text-sm font-medium text-ink-soft mb-1">假名</label>
                   <input
                     type="text"
                     value={form.reading}
                     onChange={(e) => setForm({ ...form, reading: e.target.value })}
-                    className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full border border-line rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
                     placeholder="例：べんきょう"
                   />
                 </div>
               )}
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">中文翻譯</label>
+                <label className="block text-sm font-medium text-ink-soft mb-1">中文翻譯</label>
                 <input
                   type="text"
                   value={form.translation}
                   onChange={(e) => setForm({ ...form, translation: e.target.value })}
                   required
-                  className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full border border-line rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">例句（選填）</label>
-                <input
-                  type="text"
+                <label className="block text-sm font-medium text-ink-soft mb-1">例句（選填）</label>
+                <textarea
+                  rows={2}
+                  placeholder="第一行寫例句，第二行可以寫翻譯"
                   value={form.example}
                   onChange={(e) => setForm({ ...form, example: e.target.value })}
-                  className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full border border-line rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">等級</label>
+                <label className="block text-sm font-medium text-ink-soft mb-1">等級</label>
                 <select
                   value={form.level ?? ''}
                   onChange={(e) => setForm({ ...form, level: e.target.value || null })}
-                  className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full border border-line rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
                 >
                   <option value="">未設定</option>
                   {levels.map((l) => (
@@ -549,14 +549,14 @@ export default function WordsPage() {
                 <button
                   type="button"
                   onClick={() => setShowModal(false)}
-                  className="flex-1 border border-gray-300 text-gray-600 text-sm font-medium py-2 rounded-lg hover:bg-gray-50 transition"
+                  className="flex-1 border border-line text-ink-soft text-sm font-medium py-2 rounded-lg hover:bg-raised transition"
                 >
                   取消
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="flex-1 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium py-2 rounded-lg transition disabled:opacity-50"
+                  className="flex-1 bg-primary hover:bg-primary-hover text-white text-sm font-medium py-2 rounded-lg transition disabled:opacity-50"
                 >
                   {saving ? '儲存中...' : '儲存'}
                 </button>

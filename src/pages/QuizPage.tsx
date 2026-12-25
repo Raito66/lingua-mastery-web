@@ -73,8 +73,8 @@ export default function QuizPage() {
 
   if (phase === 'loading') {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <p className="text-gray-400">載入中...</p>
+      <div className="min-h-screen bg-page flex items-center justify-center">
+        <p className="text-ink-mute">載入中...</p>
       </div>
     )
   }
@@ -82,38 +82,38 @@ export default function QuizPage() {
   if (phase === 'result') {
     const accuracy = total > 0 ? Math.round((correct / total) * 100) : 0
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <div className="bg-white rounded-2xl shadow-md p-8 w-full max-w-sm mx-4 text-center">
+      <div className="min-h-screen bg-page flex items-center justify-center">
+        <div className="bg-card rounded-2xl shadow-md p-8 w-full max-w-sm mx-4 text-center">
           <p className="text-4xl mb-4">
             {accuracy >= 80 ? '🎉' : accuracy >= 50 ? '💪' : '📖'}
           </p>
-          <h2 className="text-xl font-bold text-gray-800 mb-6">本次測驗結果</h2>
+          <h2 className="text-xl font-bold text-ink mb-6">本次測驗結果</h2>
           <div className="grid grid-cols-3 gap-4 mb-6">
-            <div className="bg-gray-50 rounded-xl p-3">
-              <p className="text-2xl font-bold text-gray-800">{total}</p>
-              <p className="text-xs text-gray-400 mt-1">總題數</p>
+            <div className="bg-raised rounded-xl p-3">
+              <p className="text-2xl font-bold text-ink">{total}</p>
+              <p className="text-xs text-ink-mute mt-1">總題數</p>
             </div>
-            <div className="bg-green-50 rounded-xl p-3">
-              <p className="text-2xl font-bold text-green-600">{correct}</p>
-              <p className="text-xs text-gray-400 mt-1">答對</p>
+            <div className="bg-ok/10 rounded-xl p-3">
+              <p className="text-2xl font-bold text-ok">{correct}</p>
+              <p className="text-xs text-ink-mute mt-1">答對</p>
             </div>
-            <div className="bg-red-50 rounded-xl p-3">
-              <p className="text-2xl font-bold text-red-400">{wrong}</p>
-              <p className="text-xs text-gray-400 mt-1">答錯</p>
+            <div className="bg-bad/10 rounded-xl p-3">
+              <p className="text-2xl font-bold text-bad">{wrong}</p>
+              <p className="text-xs text-ink-mute mt-1">答錯</p>
             </div>
           </div>
-          <p className="text-3xl font-bold text-blue-600 mb-1">{accuracy}%</p>
-          <p className="text-sm text-gray-400 mb-6">正確率</p>
+          <p className="text-3xl font-bold text-primary-light mb-1">{accuracy}%</p>
+          <p className="text-sm text-ink-mute mb-6">正確率</p>
           <div className="flex gap-2">
             <button
               onClick={() => navigate('/books')}
-              className="flex-1 border border-gray-300 text-gray-600 text-sm font-medium py-2 rounded-lg hover:bg-gray-50 transition"
+              className="flex-1 border border-line text-ink-soft text-sm font-medium py-2 rounded-lg hover:bg-raised transition"
             >
               回單字本
             </button>
             <button
               onClick={loadQuiz}
-              className="flex-1 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium py-2 rounded-lg transition"
+              className="flex-1 bg-primary hover:bg-primary-hover text-white text-sm font-medium py-2 rounded-lg transition"
             >
               再來一次
             </button>
@@ -126,32 +126,32 @@ export default function QuizPage() {
   if (!currentQ) return null
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <header className="bg-white border-b px-6 py-4 flex justify-between items-center">
-        <button onClick={() => navigate('/books')} className="text-gray-400 hover:text-gray-600 text-sm">
+    <div className="min-h-screen bg-page">
+      <header className="bg-card border-b px-6 py-4 flex justify-between items-center">
+        <button onClick={() => navigate('/books')} className="text-ink-mute hover:text-ink text-sm">
           ← 離開
         </button>
-        <p className="text-sm text-gray-500">{book?.name}</p>
-        <p className="text-sm text-gray-400">{index + 1} / {total}</p>
+        <p className="text-sm text-ink-mute">{book?.name}</p>
+        <p className="text-sm text-ink-mute">{index + 1} / {total}</p>
       </header>
 
-      <div className="bg-gray-200 h-1">
+      <div className="bg-raised h-1">
         <div
-          className="bg-blue-500 h-1 transition-all"
+          className="bg-primary h-1 transition-all"
           style={{ width: `${(index / total) * 100}%` }}
         />
       </div>
 
       <main className="max-w-2xl mx-auto px-4 py-8">
         {/* 單字卡 */}
-        <div className="bg-white rounded-2xl shadow-md w-full p-8 md:p-12 text-center mb-6">
-          <p lang={langMap[currentQ.language]} className="text-3xl md:text-5xl font-bold text-gray-800 mb-2">{currentQ.word}</p>
+        <div className="bg-card rounded-2xl shadow-md w-full p-8 md:p-12 text-center mb-6">
+          <p lang={langMap[currentQ.language]} className="text-3xl md:text-5xl font-bold text-ink mb-2">{currentQ.word}</p>
           {currentQ.reading && (
-            <p className="text-lg text-gray-400 mb-2">{currentQ.reading}</p>
+            <p className="text-lg text-ink-mute mb-2">{currentQ.reading}</p>
           )}
           <button
             onClick={() => speak(currentQ.word, book?.language ?? 'ENGLISH')}
-            className="text-gray-300 hover:text-blue-400 transition text-xl"
+            className="text-ink-mute hover:text-ink transition text-xl"
             title="播放發音"
           >
             🔊
@@ -161,17 +161,17 @@ export default function QuizPage() {
         {/* 4 個選項 */}
         <div className="grid gap-3 md:grid-cols-2">
           {currentQ.options.map((option, i) => {
-            let style = 'bg-white border border-gray-200 text-gray-700 hover:bg-gray-50'
+            let style = 'bg-card border border-line text-ink-soft hover:bg-raised'
             let icon = ''
             if (phase === 'answered') {
               if (i === currentQ.correctIndex) {
-                style = 'bg-green-100 border-2 border-green-500 text-green-800 font-semibold'
+                style = 'bg-ok/20 border-2 border-ok text-ok font-semibold'
                 icon = '✓'
               } else if (i === selected) {
-                style = 'bg-red-100 border-2 border-red-500 text-red-700 font-semibold'
+                style = 'bg-bad/20 border-2 border-bad text-bad font-semibold'
                 icon = '✗'
               } else {
-                style = 'bg-gray-50 border border-gray-200 text-gray-300'
+                style = 'bg-card border border-line text-ink-mute'
               }
             }
             return (
@@ -191,7 +191,7 @@ export default function QuizPage() {
         {phase === 'answered' && (
           <button
             onClick={handleNext}
-            className="w-full mt-4 bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 rounded-xl text-sm transition"
+            className="w-full mt-4 bg-primary hover:bg-primary-hover text-white font-medium py-3 rounded-xl text-sm transition"
           >
             {index + 1 >= total ? '查看結果' : '下一題 →'}
           </button>

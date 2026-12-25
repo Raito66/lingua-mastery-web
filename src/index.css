@@ -1,3 +1,17 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-page text-ink;
+  }
+  input:not([type='checkbox'], [type='file']),
+  select,
+  textarea {
+    @apply bg-raised text-ink;
+  }
+}

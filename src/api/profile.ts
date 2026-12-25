@@ -3,6 +3,7 @@ import api from './auth'
 export interface ProfileResponse {
   email: string
   displayName: string | null
+  dailyNewGoal: number
 }
 
 export interface MessageResponse {
@@ -14,6 +15,9 @@ export const getProfile = () =>
 
 export const updateProfile = (displayName: string) =>
   api.put<ProfileResponse>('/api/profile', { displayName })
+
+export const updateDailyGoal = (dailyNewGoal: number) =>
+  api.put<ProfileResponse>('/api/profile/daily-goal', { dailyNewGoal })
 
 export const changePassword = (currentPassword: string, newPassword: string) =>
   api.put<MessageResponse>('/api/profile/password', { currentPassword, newPassword })

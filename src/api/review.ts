@@ -14,6 +14,8 @@ export interface ReviewResult {
 }
 
 export const getReviewStats = () => api.get<BookReviewStats[]>('/api/review/stats')
-export const getReviewWords = (bookId: number) => api.get<Word[]>(`/api/review/${bookId}`)
+/** keepGoing：今天的都做完後，再多拿一些新單字 */
+export const getReviewWords = (bookId: number, keepGoing = false) =>
+  api.get<Word[]>(`/api/review/${bookId}`, { params: { keepGoing } })
 export const submitReview = (wordId: number, correct: boolean) =>
   api.post<ReviewResult>('/api/review/result', { wordId, correct })

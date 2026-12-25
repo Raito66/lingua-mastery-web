@@ -3,6 +3,10 @@ import api from './auth'
 export interface StreakResponse {
   streak: number
   todayCount: number
+  /** 今天背了幾個不同的單字 */
+  todayWords: number
+  /** 其中第一次學的 */
+  todayNewWords: number
 }
 
 export interface BookStatsResponse {
