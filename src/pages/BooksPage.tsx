@@ -14,6 +14,7 @@ export default function BooksPage() {
 
   const [books, setBooks] = useState<WordBook[]>([])
   const [loading, setLoading] = useState(true)
+  const [loadError, setLoadError] = useState(false)
   const [showModal, setShowModal] = useState(false)
   const [newName, setNewName] = useState('')
   const [newLanguage, setNewLanguage] = useState<'JAPANESE' | 'ENGLISH'>('JAPANESE')
@@ -31,9 +32,9 @@ export default function BooksPage() {
       setBooks(booksRes.data)
       setReviewStats(statsRes.data)
       setStreak(streakRes.data)
+      setLoadError(false)
     } catch {
-      localStorage.clear()
-      navigate('/login')
+      setLoadError(true)
     } finally {
       setLoading(false)
     }
@@ -162,6 +163,13 @@ export default function BooksPage() {
 
         {loading ? (
           <p className="text-center text-ink-mute mt-20">載入中...</p>
+        ) : loadError ? (
+          <div className="text-center mt-20 text-ink-mute">
+            <p>載入失敗，請檢查網路後再試</p>
+            <button onClick={() => { setLoading(true); fetchBooks() }} className="mt-1 px-4 py-3 text-sm text-primary-light hover:underline">
+              重試
+            </button>
+          </div>
         ) : books.length === 0 ? (
           <div className="text-center mt-20 text-ink-mute">
             <p className="text-4xl mb-3">📚</p>

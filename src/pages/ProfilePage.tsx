@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { getProfile, updateProfile, updateDailyGoal, changePassword } from '../api/profile'
+import { getProfile, updateProfile, updateDailyGoal, changePassword, logoutOthers } from '../api/profile'
 
 export default function ProfilePage() {
   const navigate = useNavigate()
@@ -28,6 +28,12 @@ export default function ProfilePage() {
   const [savingPw, setSavingPw] = useState(false)
   const [pwError, setPwError] = useState('')
   const [pwSuccess, setPwSuccess] = useState('')
+
+  // Log out other devices modal
+  const [showLogoutOthers, setShowLogoutOthers] = useState(false)
+  const [loggingOutOthers, setLoggingOutOthers] = useState(false)
+  const [othersError, setOthersError] = useState('')
+  const [othersDone, setOthersDone] = useState(false)
 
   // Show/hide password toggles
   const [showCurrentPw, setShowCurrentPw] = useState(false)
@@ -103,8 +109,7 @@ export default function ProfilePage() {
     }
     setSavingPw(true)
     try {
-      const res = await changePassword(currentPw, newPw)
-      localStorage.setItem('token', res.data.token) // 改密碼後舊的登入會失效
+      await changePassword(currentPw, newPw)
       setPwSuccess('密碼已更新')
       setCurrentPw('')
       setNewPw('')
@@ -119,6 +124,19 @@ export default function ProfilePage() {
       setPwError(msg)
     } finally {
       setSavingPw(false)
+    }
+  }
+
+  const handleLogoutOthers = async () => {
+    setOthersError('')
+    setLoggingOutOthers(true)
+    try {
+      await logoutOthers()
+      setOthersDone(true)
+    } catch {
+      setOthersError('登出失敗，請稍後再試')
+    } finally {
+      setLoggingOutOthers(false)
     }
   }
 
@@ -189,6 +207,17 @@ export default function ProfilePage() {
             className="w-full px-5 py-4 flex justify-between items-center text-left hover:bg-raised transition"
           >
             <span className="text-sm font-medium text-ink-soft">更改密碼</span>
+            <span className="text-ink-mute text-sm">›</span>
+          </button>
+          <button
+            onClick={() => {
+              setOthersError('')
+              setOthersDone(false)
+              setShowLogoutOthers(true)
+            }}
+            className="w-full px-5 py-4 flex justify-between items-center text-left hover:bg-raised transition"
+          >
+            <span className="text-sm font-medium text-ink-soft">登出其他裝置</span>
             <span className="text-ink-mute text-sm">›</span>
           </button>
         </div>
@@ -307,6 +336,40 @@ export default function ProfilePage() {
                 </button>
               </div>
             </form>
+          </div>
+        </div>
+      )}
+
+      {/* Log out other devices modal */}
+      {showLogoutOthers && (
+        <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50">
+          <div className="bg-card rounded-2xl shadow-xl p-6 w-full max-w-sm mx-4">
+            <h3 className="text-lg font-semibold text-ink mb-2">登出其他裝置</h3>
+            <p className="text-sm text-ink-mute mb-4">
+              {othersDone
+                ? '其他裝置都已登出，這台維持登入。'
+                : '其他手機和瀏覽器都要重新登入，這台維持登入。手機遺失時可以用。'}
+            </p>
+            {othersError && <p className="text-sm text-bad mb-4">{othersError}</p>}
+            <div className="flex gap-2">
+              <button
+                type="button"
+                onClick={() => setShowLogoutOthers(false)}
+                className="flex-1 border border-line text-ink-soft text-sm font-medium py-2 rounded-lg hover:bg-raised transition"
+              >
+                {othersDone ? '關閉' : '取消'}
+              </button>
+              {!othersDone && (
+                <button
+                  type="button"
+                  onClick={handleLogoutOthers}
+                  disabled={loggingOutOthers}
+                  className="flex-1 bg-primary hover:bg-primary-hover text-white text-sm font-medium py-2 rounded-lg transition disabled:opacity-50"
+                >
+                  {loggingOutOthers ? '登出中...' : '確認登出'}
+                </button>
+              )}
+            </div>
           </div>
         </div>
       )}

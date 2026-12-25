@@ -40,7 +40,7 @@ LinguaMastery 前端網頁應用，使用 React + TypeScript 開發，提供使�
 - 單字養成（每個單字是一隻生物，複習就是餵食，圖鑑可看孵化與進化進度）
 - 學習統計（全局 + 每本書獨立練習次數與準確率）
 - 每日學習 Streak（🔥 連續天數 + 今天背了幾個單字）
-- 會員專區（顯示名稱編輯、更改密碼、關於頁）
+- 會員專區（顯示名稱編輯、更改密碼、登出其他裝置、關於頁）
 
 ### 本地啟動
 
@@ -64,6 +64,12 @@ VITE_API_URL=http://localhost:8080
 ```
 
 網頁預設運行於 `http://localhost:5173`
+
+#### 測試
+
+```bash
+npm test
+```
 
 ### 專案結構
 
@@ -145,7 +151,7 @@ Frontend web application for LinguaMastery, a gamified language learning platfor
 - Word creatures (each word is a creature; reviewing feeds it, and a collection page shows how they hatch and evolve)
 - Learning statistics (global + per-book study count and accuracy)
 - Daily learning streak (🔥 consecutive days + today's count)
-- Member profile (edit display name, change password, About page)
+- Member profile (edit display name, change password, sign out other devices, About page)
 
 ### Getting Started
 
@@ -169,6 +175,12 @@ VITE_API_URL=http://localhost:8080
 ```
 
 App runs at `http://localhost:5173`
+
+#### Tests
+
+```bash
+npm test
+```
 
 ### Project Structure
 
@@ -215,6 +227,12 @@ All three projects share one roadmap: see the [API README](https://github.com/Ra
 ---
 
 ## 更新日誌 / Changelog
+
+### v1.0.9 (2026-12-26)
+- 新增：持續使用會自動延長登入，90 天沒使用才需重新登入
+- 新增：會員專區可以登出其他裝置，手機遺失時不用改密碼
+- 修正：網路不穩或伺服器出錯時，首頁不會再把人登出，改成可以重試
+- 測試：加入單元測試（`npm test`），GitHub 上也會自動執行
 
 ### v1.0.8 (2026-12-25)
 - 修正：登入次數過多或連不上伺服器時，不再誤顯示「Email 或密碼錯誤」
@@ -308,6 +326,12 @@ All three projects share one roadmap: see the [API README](https://github.com/Ra
 - 初始版本：登入、單字書管理、閃卡測驗、學習統計
 
 ---
+
+### v1.0.9 (2026-12-26)
+- Add: you stay signed in while you keep using it; signing in again is only needed after 90 days without use
+- Add: sign out other devices from the profile page, without changing your password
+- Fix: a network or server error on the home page no longer signs you out; you can retry instead
+- Tests: added unit tests (`npm test`), also run on GitHub
 
 ### v1.0.8 (2026-12-25)
 - Fixed: too many sign-in attempts or an unreachable server no longer show "wrong email or password"
