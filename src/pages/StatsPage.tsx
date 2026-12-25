@@ -29,7 +29,7 @@ export default function StatsPage() {
         <span className="text-sm text-gray-400">{email}</span>
       </header>
 
-      <main className="max-w-sm mx-auto px-4 py-10">
+      <main className="max-w-2xl mx-auto px-4 py-10">
         {loading ? (
           <p className="text-center text-gray-400 mt-20">載入中...</p>
         ) : !stats ? null : (

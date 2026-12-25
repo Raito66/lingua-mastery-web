@@ -180,6 +180,15 @@ src/
 
 ## 更新日誌 / Changelog
 
+### v1.0.6 (2026-12-25)
+- 新增：新增單字本時可直接加入內建的日文 N5、英文基礎單字本
+- 新增：單字養成 — 圖鑑頁，複習就是餵食，生物會孵化、進化、退化
+- 調整：放寬閃卡、選擇題、複習、統計、單字本與單字頁，電腦版不再縮成手機寬度
+- 修正：日文漢字改用日文字型顯示
+- 修正：單字本列表在窄畫面的按鈕排版
+- 修正：單字未填等級時單字頁整頁空白，編輯時可選「未設定」
+- 修正：刪除單字本、批次刪除單字失敗時顯示錯誤訊息
+
 ### v1.0.5 (2026-05-27)
 - 效能：編輯單字後僅刷新單字列表，不重複呼叫統計 API
 
@@ -248,6 +257,15 @@ src/
 - 初始版本：登入、單字書管理、閃卡測驗、學習統計
 
 ---
+
+### v1.0.6 (2026-12-25)
+- Add: the built-in Japanese N5 and basic English word books can be added from the new-book dialog
+- Add: word creatures — a collection page; reviewing feeds creatures, which hatch, evolve and regress
+- Changed: wider flashcard, quiz, review, stats, book and word pages on desktop
+- Fixed: Japanese kanji are now shown with a Japanese font
+- Fixed: book list buttons on narrow screens
+- Fixed: the words page went blank when a word had no level; "未設定" (not set) can now be chosen when editing
+- Fixed: an error message is shown when deleting a word book or a batch of words fails
 
 ### v1.0.5 (2026-05-27)
 - Perf: Editing a word only refreshes the word list, skipping the redundant stats API call

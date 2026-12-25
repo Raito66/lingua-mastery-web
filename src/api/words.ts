@@ -1,5 +1,11 @@
 import api from './auth'
 
+export interface Creature {
+  emoji: string
+  stage: number // 0=蛋 1=幼體 2=成體 3=傳說
+  hungry: boolean // 已到複習日
+}
+
 export interface Word {
   id: number
   word: string
@@ -10,6 +16,7 @@ export interface Word {
   language: 'JAPANESE' | 'ENGLISH'
   createdAt: string
   proficiencyLevel: number // 0=未學習 1=學習中 2=已熟悉 3=已精通
+  creature: Creature
 }
 
 export interface WordRequest {

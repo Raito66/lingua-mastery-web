@@ -4,7 +4,7 @@ import { getStudyWords, submitResult } from '../api/study'
 import { getBooks } from '../api/books'
 import type { Word } from '../api/words'
 import type { WordBook } from '../api/books'
-import { speak } from '../utils/tts'
+import { langMap, speak } from '../utils/tts'
 
 type Phase = 'loading' | 'question' | 'answer' | 'result'
 
@@ -147,10 +147,10 @@ export default function StudyPage() {
         />
       </div>
 
-      <main className="max-w-sm mx-auto px-4 py-12 flex flex-col items-center">
+      <main className="max-w-2xl mx-auto px-4 py-12 flex flex-col items-center">
         {/* 單字卡 */}
-        <div className="bg-white rounded-2xl shadow-md w-full p-8 text-center mb-6 min-h-52 flex flex-col items-center justify-center">
-          <p className="text-3xl font-bold text-gray-800 mb-2">{currentWord.word}</p>
+        <div className="bg-white rounded-2xl shadow-md w-full p-8 md:p-12 text-center mb-6 min-h-52 md:min-h-80 flex flex-col items-center justify-center">
+          <p lang={langMap[currentWord.language]} className="text-3xl md:text-5xl font-bold text-gray-800 mb-2">{currentWord.word}</p>
           {currentWord.reading && (
             <p className="text-lg text-gray-400 mb-2">{currentWord.reading}</p>
           )}
@@ -166,7 +166,7 @@ export default function StudyPage() {
             <div className="mt-4 pt-4 border-t w-full">
               <p className="text-xl text-gray-700 font-medium">{currentWord.translation}</p>
               {currentWord.example && (
-                <p className="text-sm text-gray-400 mt-2 italic">{currentWord.example}</p>
+                <p lang={langMap[currentWord.language]} className="text-sm text-gray-400 mt-2 italic">{currentWord.example}</p>
               )}
             </div>
           )}

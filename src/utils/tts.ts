@@ -1,4 +1,5 @@
-const langMap: Record<string, string> = {
+/** 語音與 HTML lang 共用；沒標 lang 的日文漢字會被瀏覽器用中文字型顯示 */
+export const langMap: Record<string, string> = {
   JAPANESE: 'ja-JP',
   ENGLISH: 'en-US',
 }

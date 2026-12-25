@@ -1,5 +1,5 @@
 import api from './auth'
-import type { Word } from './words'
+import type { Creature, Word } from './words'
 
 export interface BookReviewStats {
   bookId: number
@@ -8,7 +8,12 @@ export interface BookReviewStats {
   newCount: number
 }
 
+export interface ReviewResult {
+  before: Creature
+  after: Creature
+}
+
 export const getReviewStats = () => api.get<BookReviewStats[]>('/api/review/stats')
 export const getReviewWords = (bookId: number) => api.get<Word[]>(`/api/review/${bookId}`)
 export const submitReview = (wordId: number, correct: boolean) =>
-  api.post('/api/review/result', { wordId, correct })
+  api.post<ReviewResult>('/api/review/result', { wordId, correct })

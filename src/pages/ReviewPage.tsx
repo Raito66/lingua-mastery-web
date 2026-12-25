@@ -4,7 +4,8 @@ import { getReviewWords, submitReview } from '../api/review'
 import { getBooks } from '../api/books'
 import type { Word } from '../api/words'
 import type { WordBook } from '../api/books'
-import { speak } from '../utils/tts'
+import { STAGES, feedMessage } from '../utils/creature'
+import { langMap, speak } from '../utils/tts'
 
 type Phase = 'loading' | 'empty' | 'question' | 'answer' | 'done'
 
@@ -12,7 +13,6 @@ export default function ReviewPage() {
   const { bookId } = useParams<{ bookId: string }>()
   const navigate = useNavigate()
   const id = Number(bookId)
-  if (isNaN(id)) { navigate('/books'); return null }
 
   const [book, setBook] = useState<WordBook | null>(null)
   const [words, setWords] = useState<Word[]>([])
@@ -20,6 +20,9 @@ export default function ReviewPage() {
   const [phase, setPhase] = useState<Phase>('loading')
   const [correct, setCorrect] = useState(0)
   const [wrong, setWrong] = useState(0)
+  const [submitting, setSubmitting] = useState(false)
+  const [message, setMessage] = useState('')
+  const [evolved, setEvolved] = useState<string[]>([])
 
   useEffect(() => {
     const load = async () => {
@@ -52,7 +55,18 @@ export default function ReviewPage() {
   }, [index, phase])
 
   const handleAnswer = async (isCorrect: boolean) => {
-    try { await submitReview(currentWord.id, isCorrect) } catch { /* 進度丟失不中斷流程 */ }
+    if (submitting) return
+    setSubmitting(true)
+    try {
+      const { data } = await submitReview(currentWord.id, isCorrect)
+      const text = feedMessage(currentWord, data, isCorrect)
+      setMessage(text)
+      if (data.after.stage > data.before.stage) setEvolved((list) => [...list, text])
+    } catch {
+      setMessage('') // 進度丟失不中斷流程
+    } finally {
+      setSubmitting(false)
+    }
     if (isCorrect) setCorrect((c) => c + 1)
     else setWrong((w) => w + 1)
 
@@ -119,9 +133,21 @@ export default function ReviewPage() {
             </div>
           </div>
 
+          {evolved.length > 0 && (
+            <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 mb-6 text-sm text-amber-800 space-y-1">
+              {evolved.map((text, i) => <p key={i}>{text}</p>)}
+            </div>
+          )}
+
           <p className="text-3xl font-bold text-blue-600 mb-1">{accuracy}%</p>
           <p className="text-sm text-gray-400 mb-6">正確率</p>
 
+          <button
+            onClick={() => navigate(`/books/${id}/collection`)}
+            className="w-full bg-amber-500 hover:bg-amber-600 text-white text-sm font-medium py-2 rounded-lg transition mb-2"
+          >
+            看圖鑑
+          </button>
           <button
             onClick={() => navigate('/books')}
             className="w-full bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium py-2 rounded-lg transition"
@@ -155,9 +181,21 @@ export default function ReviewPage() {
         />
       </div>
 
-      <main className="max-w-sm mx-auto px-4 py-12 flex flex-col items-center">
-        <div className="bg-white rounded-2xl shadow-md w-full p-8 text-center mb-6 min-h-52 flex flex-col items-center justify-center">
-          <p className="text-3xl font-bold text-gray-800 mb-2">{currentWord.word}</p>
+      <main className="max-w-2xl mx-auto px-4 py-6 flex flex-col items-center">
+        {/* 生物放在卡片外，避免被誤認為單字的插圖 */}
+        <div className="w-full flex items-center gap-3 mb-4 h-12">
+          <span className="text-4xl">{currentWord.creature.emoji}</span>
+          <div className="min-w-0 text-sm">
+            <p className="text-gray-400">
+              {currentWord.creature.stage === 0
+                ? '會孵出什麼呢？'
+                : `${STAGES[currentWord.creature.stage]}${currentWord.creature.hungry ? ' · 🍖 餓了' : ''}`}
+            </p>
+            <p className="text-amber-600 truncate" aria-live="polite">{message}</p>
+          </div>
+        </div>
+        <div className="bg-white rounded-2xl shadow-md w-full p-8 md:p-12 text-center mb-6 min-h-52 md:min-h-80 flex flex-col items-center justify-center">
+          <p lang={langMap[currentWord.language]} className="text-3xl md:text-5xl font-bold text-gray-800 mb-2">{currentWord.word}</p>
           {currentWord.reading && (
             <p className="text-lg text-gray-400 mb-2">{currentWord.reading}</p>
           )}
@@ -173,7 +211,7 @@ export default function ReviewPage() {
             <div className="mt-4 pt-4 border-t w-full">
               <p className="text-xl text-gray-700 font-medium">{currentWord.translation}</p>
               {currentWord.example && (
-                <p className="text-sm text-gray-400 mt-2 italic">{currentWord.example}</p>
+                <p lang={langMap[currentWord.language]} className="text-sm text-gray-400 mt-2 italic">{currentWord.example}</p>
               )}
             </div>
           )}
@@ -190,12 +228,14 @@ export default function ReviewPage() {
           <div className="flex gap-3 w-full">
             <button
               onClick={() => handleAnswer(false)}
+              disabled={submitting}
               className="flex-1 bg-red-50 hover:bg-red-100 text-red-500 font-medium py-3 rounded-xl text-sm transition border border-red-200"
             >
               ✗ 不會
             </button>
             <button
               onClick={() => handleAnswer(true)}
+              disabled={submitting}
               className="flex-1 bg-green-50 hover:bg-green-100 text-green-600 font-medium py-3 rounded-xl text-sm transition border border-green-200"
             >
               ✓ 會了

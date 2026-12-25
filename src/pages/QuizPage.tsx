@@ -4,7 +4,7 @@ import { getQuizQuestions, type QuizQuestion } from '../api/quiz'
 import { submitResult } from '../api/study'
 import { getBooks } from '../api/books'
 import type { WordBook } from '../api/books'
-import { speak } from '../utils/tts'
+import { langMap, speak } from '../utils/tts'
 
 type Phase = 'loading' | 'question' | 'answered' | 'result'
 
@@ -142,10 +142,10 @@ export default function QuizPage() {
         />
       </div>
 
-      <main className="max-w-sm mx-auto px-4 py-8">
+      <main className="max-w-2xl mx-auto px-4 py-8">
         {/* 單字卡 */}
-        <div className="bg-white rounded-2xl shadow-md w-full p-8 text-center mb-6">
-          <p className="text-3xl font-bold text-gray-800 mb-2">{currentQ.word}</p>
+        <div className="bg-white rounded-2xl shadow-md w-full p-8 md:p-12 text-center mb-6">
+          <p lang={langMap[currentQ.language]} className="text-3xl md:text-5xl font-bold text-gray-800 mb-2">{currentQ.word}</p>
           {currentQ.reading && (
             <p className="text-lg text-gray-400 mb-2">{currentQ.reading}</p>
           )}
@@ -159,7 +159,7 @@ export default function QuizPage() {
         </div>
 
         {/* 4 個選項 */}
-        <div className="space-y-3">
+        <div className="grid gap-3 md:grid-cols-2">
           {currentQ.options.map((option, i) => {
             let style = 'bg-white border border-gray-200 text-gray-700 hover:bg-gray-50'
             let icon = ''

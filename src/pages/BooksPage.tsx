@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { getBooks, createBook, updateBook, deleteBook } from '../api/books'
+import { getBooks, createBook, updateBook, deleteBook, getBuiltinBooks, addBuiltinBook } from '../api/books'
 import { getReviewStats } from '../api/review'
 import { getStreak } from '../api/stats'
-import type { WordBook } from '../api/books'
+import type { BuiltinBook, WordBook } from '../api/books'
 import type { BookReviewStats } from '../api/review'
 import type { StreakResponse } from '../api/stats'
 
@@ -17,6 +17,7 @@ export default function BooksPage() {
   const [newName, setNewName] = useState('')
   const [newLanguage, setNewLanguage] = useState<'JAPANESE' | 'ENGLISH'>('JAPANESE')
   const [creating, setCreating] = useState(false)
+  const [builtinBooks, setBuiltinBooks] = useState<BuiltinBook[]>([])
   const [editingBook, setEditingBook] = useState<WordBook | null>(null)
   const [editName, setEditName] = useState('')
   const [editLanguage, setEditLanguage] = useState<'JAPANESE' | 'ENGLISH'>('JAPANESE')
@@ -38,6 +39,9 @@ export default function BooksPage() {
     }
   }
 
+  const getHungryCount = (bookId: number) =>
+    reviewStats.find((r) => r.bookId === bookId)?.dueCount ?? 0
+
   const getReviewCount = (bookId: number) => {
     const s = reviewStats.find((r) => r.bookId === bookId)
     return s ? s.dueCount + s.newCount : 0
@@ -57,6 +61,28 @@ export default function BooksPage() {
       setNewLanguage('JAPANESE')
       setShowModal(false)
       fetchBooks()
+    } finally {
+      setCreating(false)
+    }
+  }
+
+  const openCreateModal = async () => {
+    setShowModal(true)
+    try {
+      setBuiltinBooks((await getBuiltinBooks()).data.filter((b) => !b.added))
+    } catch {
+      setBuiltinBooks([]) // 取不到清單時仍可自行新增
+    }
+  }
+
+  const handleAddBuiltin = async (key: string) => {
+    setCreating(true)
+    try {
+      await addBuiltinBook(key)
+      setShowModal(false)
+      fetchBooks()
+    } catch {
+      alert('加入失敗，請稍後再試')
     } finally {
       setCreating(false)
     }
@@ -114,7 +140,7 @@ export default function BooksPage() {
         </div>
       </header>
 
-      <main className="max-w-2xl mx-auto px-4 py-8">
+      <main className="max-w-4xl mx-auto px-4 py-8">
         <div className="flex items-center gap-4 mb-6 bg-white rounded-xl border px-5 py-3">
           <div className="flex items-center gap-2">
             <span className="text-2xl">🔥</span>
@@ -139,7 +165,7 @@ export default function BooksPage() {
         <div className="flex justify-between items-center mb-6">
           <h2 className="text-xl font-semibold text-gray-800">我的單字本</h2>
           <button
-            onClick={() => setShowModal(true)}
+            onClick={openCreateModal}
             className="bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium px-4 py-2 rounded-lg transition"
           >
             + 新增單字本
@@ -151,22 +177,28 @@ export default function BooksPage() {
         ) : books.length === 0 ? (
           <div className="text-center mt-20 text-gray-400">
             <p className="text-4xl mb-3">📚</p>
-            <p>還沒有單字本，新增一個吧！</p>
+            <p>還沒有單字本</p>
+            <button onClick={openCreateModal} className="mt-3 text-sm text-blue-600 hover:underline">
+              加入內建的日文、英文單字本，或自己新增
+            </button>
           </div>
         ) : (
           <div className="space-y-3">
             {books.map((book) => (
               <div
                 key={book.id}
-                className="bg-white rounded-xl border px-5 py-4 flex justify-between items-center hover:shadow-sm transition"
+                className="bg-white rounded-xl border px-5 py-4 flex flex-wrap gap-y-3 justify-between items-center hover:shadow-sm transition"
               >
                 <div>
                   <p className="font-medium text-gray-800">{book.name}</p>
                   <p className="text-sm text-gray-400 mt-0.5">
                     {languageLabel(book.language)} · {book.wordCount} 個單字
+                    {getHungryCount(book.id) > 0 && (
+                      <span className="text-orange-500"> · 🍖 {getHungryCount(book.id)} 隻餓了</span>
+                    )}
                   </p>
                 </div>
-                <div className="flex gap-2 items-center">
+                <div className="flex gap-2 items-center whitespace-nowrap">
                   <button
                     onClick={() => navigate(`/books/${book.id}/study`)}
                     className="text-sm text-green-600 hover:underline"
@@ -189,6 +221,12 @@ export default function BooksPage() {
                         {getReviewCount(book.id)}
                       </span>
                     )}
+                  </button>
+                  <button
+                    onClick={() => navigate(`/books/${book.id}/collection`)}
+                    className="text-sm text-amber-600 hover:underline"
+                  >
+                    圖鑑
                   </button>
                   <button
                     onClick={() => navigate(`/books/${book.id}/words`)}
@@ -264,8 +302,26 @@ export default function BooksPage() {
 
       {showModal && (
         <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
-          <div className="bg-white rounded-2xl shadow-xl p-6 w-full max-w-sm mx-4">
+          <div className="bg-white rounded-2xl shadow-xl p-6 w-full max-w-sm mx-4 max-h-[90vh] overflow-y-auto">
             <h3 className="text-lg font-semibold text-gray-800 mb-4">新增單字本</h3>
+            {builtinBooks.length > 0 && (
+              <div className="mb-5 pb-5 border-b space-y-2">
+                <p className="text-sm font-medium text-gray-700">直接加入內建單字本</p>
+                {builtinBooks.map((b) => (
+                  <button
+                    key={b.key}
+                    onClick={() => handleAddBuiltin(b.key)}
+                    disabled={creating}
+                    className="w-full text-left border border-blue-200 bg-blue-50 hover:bg-blue-100 rounded-lg px-3 py-2 transition disabled:opacity-50"
+                  >
+                    <span className="block text-sm font-medium text-gray-800">
+                      {b.language === 'JAPANESE' ? '🇯🇵' : '🇺🇸'} {b.name} · {b.wordCount} 個單字
+                    </span>
+                    <span className="block text-xs text-gray-400">來源：{b.source}</span>
+                  </button>
+                ))}
+              </div>
+            )}
             <form onSubmit={handleCreate} className="space-y-4">
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">名稱</label>

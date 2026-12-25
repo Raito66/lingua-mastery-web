@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { getWords, createWord, updateWord, deleteWord, deleteWords, importWords } from '../api/words'
 import type { Word, WordRequest, ImportResult } from '../api/words'
-import { speak } from '../utils/tts'
+import { langMap, speak } from '../utils/tts'
 import { getBooks } from '../api/books'
 import type { WordBook } from '../api/books'
 import { getBookStats } from '../api/stats'
@@ -226,7 +226,7 @@ export default function WordsPage() {
         </div>
       </header>
 
-      <main className="max-w-2xl mx-auto px-4 py-8">
+      <main className="max-w-4xl mx-auto px-4 py-8">
         {loading ? (
           <p className="text-center text-gray-400 mt-20">載入中...</p>
         ) : words.length === 0 ? (
@@ -360,7 +360,7 @@ export default function WordsPage() {
                   />
                   <div className="flex-1">
                     <div className="flex items-center gap-2">
-                      <span className="text-lg font-semibold text-gray-800">{w.word}</span>
+                      <span lang={langMap[w.language]} className="text-lg font-semibold text-gray-800">{w.word}</span>
                       {w.reading && (
                         <span className="text-sm text-gray-400">{w.reading}</span>
                       )}
@@ -374,7 +374,7 @@ export default function WordsPage() {
                     </div>
                     <p className="text-gray-600 mt-0.5">{w.translation}</p>
                     {w.example && (
-                      <p className="text-sm text-gray-400 mt-1 italic">{w.example}</p>
+                      <p lang={langMap[w.language]} className="text-sm text-gray-400 mt-1 italic">{w.example}</p>
                     )}
                     <div className="flex items-center gap-2 mt-2">
                       {w.level && (
