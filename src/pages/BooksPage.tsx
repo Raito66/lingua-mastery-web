@@ -119,7 +119,7 @@ export default function BooksPage() {
       </header>
 
       <main className="max-w-4xl mx-auto px-4 py-8">
-        <div className="flex items-center gap-4 mb-6 bg-card rounded-xl border px-5 py-3">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-6 bg-card rounded-xl border px-5 py-3">
           <div className="flex items-center gap-2">
             <span className="text-2xl">🔥</span>
             <div>
@@ -142,7 +142,7 @@ export default function BooksPage() {
           )}
         </div>
 
-        <div className="flex justify-between items-center mb-6">
+        <div className="flex flex-wrap gap-3 justify-between items-center mb-6 whitespace-nowrap">
           <h2 className="text-xl font-semibold text-ink">我的單字本</h2>
           <div className="flex gap-2">
             <button
@@ -224,13 +224,13 @@ export default function BooksPage() {
                   </button>
                   <button
                     onClick={() => handleEdit(book)}
-                    className="text-sm text-ink-mute hover:underline"
+                    className="text-ink-mute hover:bg-raised rounded-lg px-3 py-1.5 text-sm transition"
                   >
                     編輯
                   </button>
                   <button
                     onClick={() => handleDelete(book.id, book.name)}
-                    className="text-sm text-bad hover:underline"
+                    className="text-bad hover:bg-raised rounded-lg px-3 py-1.5 text-sm transition"
                   >
                     刪除
                   </button>

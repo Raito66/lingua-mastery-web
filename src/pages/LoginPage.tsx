@@ -30,8 +30,10 @@ export default function LoginPage() {
       const msg = err.response?.data?.message ?? ''
       if (msg === 'EMAIL_NOT_VERIFIED') {
         setUnverified(true)
-      } else {
+      } else if ([400, 401].includes(err.response?.status)) {
         setError('Email 或密碼錯誤')
+      } else {
+        setError(msg || '連不上伺服器，請稍後再試')
       }
     } finally {
       setLoading(false)

@@ -393,11 +393,11 @@ export default function WordsPage() {
                       </span>
                     </div>
                   </div>
-                  <div className="flex gap-2 ml-2 flex-shrink-0">
-                    <button onClick={() => openEdit(w)} className="text-sm text-ink-mute hover:underline">
+                  <div className="flex flex-col sm:flex-row gap-2 flex-shrink-0">
+                    <button onClick={() => openEdit(w)} className="text-ink-mute hover:bg-raised rounded-lg px-3 py-1.5 text-sm transition">
                       編輯
                     </button>
-                    <button onClick={() => handleDelete(w)} className="text-sm text-bad hover:underline">
+                    <button onClick={() => handleDelete(w)} className="text-bad hover:bg-raised rounded-lg px-3 py-1.5 text-sm transition">
                       刪除
                     </button>
                   </div>

@@ -103,7 +103,8 @@ export default function ProfilePage() {
     }
     setSavingPw(true)
     try {
-      await changePassword(currentPw, newPw)
+      const res = await changePassword(currentPw, newPw)
+      localStorage.setItem('token', res.data.token) // 改密碼後舊的登入會失效
       setPwSuccess('密碼已更新')
       setCurrentPw('')
       setNewPw('')

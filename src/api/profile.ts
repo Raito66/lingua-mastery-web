@@ -6,8 +6,9 @@ export interface ProfileResponse {
   dailyNewGoal: number
 }
 
-export interface MessageResponse {
+export interface PasswordChangedResponse {
   message: string
+  token: string
 }
 
 export const getProfile = () =>
@@ -20,4 +21,4 @@ export const updateDailyGoal = (dailyNewGoal: number) =>
   api.put<ProfileResponse>('/api/profile/daily-goal', { dailyNewGoal })
 
 export const changePassword = (currentPassword: string, newPassword: string) =>
-  api.put<MessageResponse>('/api/profile/password', { currentPassword, newPassword })
+  api.put<PasswordChangedResponse>('/api/profile/password', { currentPassword, newPassword })
