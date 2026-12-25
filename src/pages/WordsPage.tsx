@@ -153,6 +153,10 @@ export default function WordsPage() {
       setSelectedIds(new Set())
       fetchData()
       fetchStats()
+    } catch (err: unknown) {
+      const msg = (err as { response?: { data?: { message?: string } } })?.response?.data?.message
+        ?? '刪除失敗，請稍後再試'
+      alert(msg)
     } finally {
       setDeleting(false)
     }
@@ -373,9 +377,11 @@ export default function WordsPage() {
                       <p className="text-sm text-gray-400 mt-1 italic">{w.example}</p>
                     )}
                     <div className="flex items-center gap-2 mt-2">
-                      <span className="text-xs bg-blue-50 text-blue-600 px-2 py-0.5 rounded-full">
-                        {levelLabel(w.level)}
-                      </span>
+                      {w.level && (
+                        <span className="text-xs bg-blue-50 text-blue-600 px-2 py-0.5 rounded-full">
+                          {levelLabel(w.level)}
+                        </span>
+                      )}
                       <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${
                         w.proficiencyLevel === 3 ? 'bg-purple-100 text-purple-700' :
                         w.proficiencyLevel === 2 ? 'bg-green-100 text-green-700' :
@@ -528,10 +534,11 @@ export default function WordsPage() {
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">等級</label>
                 <select
-                  value={form.level}
-                  onChange={(e) => setForm({ ...form, level: e.target.value })}
+                  value={form.level ?? ''}
+                  onChange={(e) => setForm({ ...form, level: e.target.value || null })}
                   className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
                 >
+                  <option value="">未設定</option>
                   {levels.map((l) => (
                     <option key={l} value={l}>{levelLabel(l)}</option>
                   ))}

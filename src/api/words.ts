@@ -6,7 +6,7 @@ export interface Word {
   reading: string | null
   translation: string
   example: string | null
-  level: string
+  level: string | null
   language: 'JAPANESE' | 'ENGLISH'
   createdAt: string
   proficiencyLevel: number // 0=未學習 1=學習中 2=已熟悉 3=已精通
@@ -17,7 +17,7 @@ export interface WordRequest {
   reading: string
   translation: string
   example: string
-  level: string
+  level: string | null
   language: 'JAPANESE' | 'ENGLISH'
 }
 

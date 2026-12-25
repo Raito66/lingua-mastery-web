@@ -85,8 +85,12 @@ export default function BooksPage() {
 
   const handleDelete = async (id: number, name: string) => {
     if (!confirm(`確定刪除「${name}」？`)) return
-    await deleteBook(id)
-    setBooks((prev) => prev.filter((b) => b.id !== id))
+    try {
+      await deleteBook(id)
+      setBooks((prev) => prev.filter((b) => b.id !== id))
+    } catch {
+      alert('刪除失敗，請稍後再試')
+    }
   }
 
   const languageLabel = (lang: string) =>
