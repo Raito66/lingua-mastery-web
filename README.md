@@ -29,12 +29,14 @@ LinguaMastery 前端網頁應用，使用 React + TypeScript 開發，提供使�
 - 忘記密碼 / 重設密碼
 - 註冊密碼強度驗證（至少 8 碼，須含英文字母與數字）
 - 單字書管理（含編輯名稱、語言）
+- 內建單字本一鍵加入（日文 N5、英文基礎）
 - 單字管理（CRUD）+ 熟練度 badge 顯示 + 進度條統計 + 搜尋與篩選
-- CSV 批次匯入單字（含語言對應範例檔下載、500 筆上限提示）
+- CSV 批次匯入單字（含語言對應範例檔下載、500 筆 / 5MB 上限提示）
 - 單字勾選批次刪除
 - 閃卡學習模式（含自動朗讀 TTS）
 - 選擇題測驗（四選一，答後顯示綠✓紅✗）
 - 間隔重複複習（SRS）
+- 單字養成（每個單字是一隻生物，複習就是餵食，圖鑑可看孵化與進化進度）
 - 學習統計（全局 + 每本書獨立練習次數與準確率）
 - 每日學習 Streak（🔥 連續天數 + 今日練習數）
 - 會員專區（顯示名稱編輯、更改密碼、關於頁）
@@ -43,7 +45,7 @@ LinguaMastery 前端網頁應用，使用 React + TypeScript 開發，提供使�
 
 #### 前置條件
 
-- Node.js 18+
+- Node.js 20.19+ 或 22.12+
 - 後端 API（本地或 Render）
 
 #### 安裝與啟動
@@ -53,7 +55,7 @@ npm install
 npm run dev
 ```
 
-本地預設連線至 `http://localhost:8080`，可透過環境變數調整：
+啟動前需建立 `.env.local`，指定後端網址：
 
 ```bash
 # .env.local
@@ -71,8 +73,12 @@ src/
 │   ├── books.ts
 │   ├── words.ts
 │   ├── study.ts
-│   └── review.ts
+│   ├── quiz.ts
+│   ├── review.ts
+│   ├── stats.ts
+│   └── profile.ts
 ├── utils/
+│   ├── creature.ts
 │   └── tts.ts    # Web Speech API 封裝
 ├── pages/        # 各頁面元件
 │   ├── LoginPage.tsx
@@ -85,8 +91,11 @@ src/
 │   ├── StudyPage.tsx
 │   ├── QuizPage.tsx
 │   ├── ReviewPage.tsx
-│   └── StatsPage.tsx
-└── App.tsx       # 路由設定
+│   ├── CollectionPage.tsx
+│   ├── StatsPage.tsx
+│   └── ProfilePage.tsx
+├── App.tsx       # 路由設定
+└── main.tsx      # 程式進入點
 ```
 
 ---
@@ -116,12 +125,14 @@ Frontend web application for LinguaMastery, a gamified language learning platfor
 - Forgot password / password reset
 - Registration password strength validation (min 8 chars, letters + numbers)
 - Vocabulary book management (edit name & language)
-- Word management (CRUD) + proficiency badge display
+- One-click built-in word books (Japanese N5, basic English)
+- Word management (CRUD) + proficiency badges, progress bar, search and filters
 - CSV batch word import (language-specific sample file download, 500 row / 5MB limit info)
 - Checkbox-based batch word deletion
 - Flashcard study mode (with auto TTS)
 - Multiple choice quiz (4 options, correct ✓ / wrong ✗ feedback)
 - Spaced repetition review (SRS)
+- Word creatures (each word is a creature; reviewing feeds it, and a collection page shows how they hatch and evolve)
 - Learning statistics (global + per-book study count and accuracy)
 - Daily learning streak (🔥 consecutive days + today's count)
 - Member profile (edit display name, change password, About page)
@@ -130,7 +141,7 @@ Frontend web application for LinguaMastery, a gamified language learning platfor
 
 #### Prerequisites
 
-- Node.js 18+
+- Node.js 20.19+ or 22.12+
 - Backend API (local or Render)
 
 #### Install & Run
@@ -140,7 +151,7 @@ npm install
 npm run dev
 ```
 
-Defaults to `http://localhost:8080`. Override with:
+Before starting, create `.env.local` with the backend URL:
 
 ```bash
 # .env.local
@@ -158,8 +169,12 @@ src/
 │   ├── books.ts
 │   ├── words.ts
 │   ├── study.ts
-│   └── review.ts
+│   ├── quiz.ts
+│   ├── review.ts
+│   ├── stats.ts
+│   └── profile.ts
 ├── utils/
+│   ├── creature.ts
 │   └── tts.ts    # Web Speech API wrapper
 ├── pages/        # Page components
 │   ├── LoginPage.tsx
@@ -172,8 +187,11 @@ src/
 │   ├── StudyPage.tsx
 │   ├── QuizPage.tsx
 │   ├── ReviewPage.tsx
-│   └── StatsPage.tsx
-└── App.tsx       # Route configuration
+│   ├── CollectionPage.tsx
+│   ├── StatsPage.tsx
+│   └── ProfilePage.tsx
+├── App.tsx       # Route configuration
+└── main.tsx      # Entry point
 ```
 
 ---
