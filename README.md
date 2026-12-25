@@ -78,6 +78,9 @@ src/
 │   ├── review.ts
 │   ├── stats.ts
 │   └── profile.ts
+├── components/
+│   ├── Example.tsx
+│   └── Flag.tsx
 ├── utils/
 │   ├── creature.ts
 │   └── tts.ts    # Web Speech API 封裝
@@ -88,6 +91,7 @@ src/
 │   ├── ForgotPasswordPage.tsx
 │   ├── ResetPasswordPage.tsx
 │   ├── BooksPage.tsx
+│   ├── LibraryPage.tsx
 │   ├── WordsPage.tsx
 │   ├── StudyPage.tsx
 │   ├── QuizPage.tsx
@@ -98,6 +102,10 @@ src/
 ├── App.tsx       # 路由設定
 └── main.tsx      # 程式進入點
 ```
+
+### 開發規劃
+
+三個專案共用一份規劃，請看 [API 專案的 README](https://github.com/Raito66/lingua-mastery-api#開發規劃)。
 
 ---
 
@@ -175,6 +183,9 @@ src/
 │   ├── review.ts
 │   ├── stats.ts
 │   └── profile.ts
+├── components/
+│   ├── Example.tsx
+│   └── Flag.tsx
 ├── utils/
 │   ├── creature.ts
 │   └── tts.ts    # Web Speech API wrapper
@@ -185,6 +196,7 @@ src/
 │   ├── ForgotPasswordPage.tsx
 │   ├── ResetPasswordPage.tsx
 │   ├── BooksPage.tsx
+│   ├── LibraryPage.tsx
 │   ├── WordsPage.tsx
 │   ├── StudyPage.tsx
 │   ├── QuizPage.tsx
@@ -195,6 +207,10 @@ src/
 ├── App.tsx       # Route configuration
 └── main.tsx      # Entry point
 ```
+
+### Roadmap
+
+All three projects share one roadmap: see the [API README](https://github.com/Raito66/lingua-mastery-api#roadmap).
 
 ---
 
